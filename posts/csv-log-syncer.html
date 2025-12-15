@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Log Syncer - Time-Series Visualization Tool - Tweebsbot Makes...</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <span class="logo-icon">&gt;_</span>
+                    <span class="logo-text">Tweebsbot Makes...</span>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Projects</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="https://github.com/tweebsbot" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <header class="post-header">
+            <div class="container">
+                <a href="../index.html" class="back-link">&larr; Back to Projects</a>
+                <h1>CSV Log Syncer - Time-Series Visualization Tool</h1>
+                <div class="post-meta">
+                    <span class="post-category">Programming</span>
+                    <span class="post-date">December 14, 2024</span>
+                </div>
+                <div class="post-tags mt-1">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Chart.js</span>
+                    <span class="tag">Data Visualization</span>
+                    <span class="tag">Tools</span>
+                </div>
+            </div>
+        </header>
+
+        <article class="post-content">
+            <p>A browser-based tool for analyzing time-series CSV data alongside correlated log files. The entire application is packaged as a single HTML file - no server required, works completely offline.</p>
+
+            <h2>Why I Built This</h2>
+            <p>When debugging embedded systems or analyzing sensor data, I often need to correlate numerical readings with timestamped log events. Switching between a spreadsheet and a text editor gets tedious fast. This tool lets you view both side-by-side with synchronized navigation - hover over a data point and the corresponding log entry highlights automatically.</p>
+
+            <h2>Key Features</h2>
+            <ul>
+                <li><strong>CSV Time-Series Visualization</strong> - Plot up to 4 data signals with color-coded lines</li>
+                <li><strong>Log File Correlation</strong> - Timestamped logs displayed alongside the chart</li>
+                <li><strong>Synchronized Navigation</strong> - Hover on chart to highlight log entries, and vice versa</li>
+                <li><strong>Pan & Zoom</strong> - Interactive sliders for navigating large datasets</li>
+                <li><strong>Dynamic Downsampling</strong> - Handles large files without choking the browser</li>
+                <li><strong>Toggle Visibility</strong> - Show/hide individual data series</li>
+                <li><strong>Dark Theme</strong> - Easy on the eyes during long debug sessions</li>
+                <li><strong>Single File Deployment</strong> - One HTML file, no dependencies at runtime</li>
+            </ul>
+
+            <h2>File Format Requirements</h2>
+
+            <h3>CSV Format</h3>
+            <p>The CSV file should have a time column (in seconds) followed by up to 4 data columns. The first row should contain headers:</p>
+
+            <pre><code>Time,Temperature,Humidity,Pressure,Voltage
+0.0,25.3,45.2,1013.25,3.32
+0.5,25.4,45.1,1013.24,3.31
+1.0,25.5,45.0,1013.23,3.32
+1.5,25.6,44.9,1013.22,3.31
+...</code></pre>
+
+            <h3>Log Format</h3>
+            <p>Log files should have timestamps in square brackets followed by the message:</p>
+
+            <pre><code>[12/14/2024 10:30:45:123]    System initialized
+[12/14/2024 10:30:45:456]    Sensor calibration started
+[12/14/2024 10:30:46:789]    WARNING: Temperature spike detected
+[12/14/2024 10:30:47:012]    Calibration complete</code></pre>
+
+            <div class="info-box">
+                <p class="info-box-title">Timestamp Format</p>
+                <p>Logs use the format <code>[MM/DD/YYYY HH:MM:SS:mmm]</code> where mmm is milliseconds. The timestamp is followed by a tab or spaces, then the message text.</p>
+            </div>
+
+            <h2>How to Use</h2>
+            <ol>
+                <li>Download the <code>index.html</code> file from the repository</li>
+                <li>Open it in any modern browser (Chrome, Firefox, Edge)</li>
+                <li>Load your CSV file using the file picker</li>
+                <li>Optionally load a corresponding log file</li>
+                <li>Use the pan/zoom sliders to navigate your data</li>
+                <li>Hover over chart points to see correlated log entries</li>
+            </ol>
+
+            <h2>Tech Stack</h2>
+            <ul>
+                <li><strong>Chart.js</strong> - For rendering the time-series charts</li>
+                <li><strong>Vite</strong> - Build system and dev server</li>
+                <li><strong>vite-plugin-singlefile</strong> - Bundles everything into one HTML file</li>
+                <li><strong>Vanilla JavaScript</strong> - No framework dependencies</li>
+            </ul>
+
+            <h2>Building from Source</h2>
+            <p>If you want to modify the tool or build it yourself:</p>
+
+            <pre><code># Clone the repository
+git clone https://github.com/tweebsbot/CSV-Log-Syncer.git
+cd CSV-Log-Syncer
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build single-file distribution
+npm run build</code></pre>
+
+            <p>The built file will be in the <code>dist/</code> folder.</p>
+
+            <div class="info-box success">
+                <p class="info-box-title">Tip</p>
+                <p>The single-file output can be shared with anyone - they just need a browser. Great for sharing analysis tools with colleagues who don't want to install anything.</p>
+            </div>
+
+            <h2>GitHub Repository</h2>
+            <div class="github-card">
+                <div class="github-card-header">
+                    <span class="github-card-icon">📦</span>
+                    <a href="https://github.com/tweebsbot/CSV-Log-Syncer" class="github-card-title">tweebsbot/CSV-Log-Syncer</a>
+                </div>
+                <p class="github-card-description">Browser-based CSV chart and log viewer with synchronized navigation. Single HTML file deployment, works offline.</p>
+            </div>
+
+            <h2>License</h2>
+            <p>This project is released under the MIT License - free to use, modify, and distribute.</p>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Tweebsbot Makes... | Built with plain HTML & CSS</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
