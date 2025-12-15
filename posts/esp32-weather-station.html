@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Weather Station with OLED Display - Tweebsbot Makes...</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <span class="logo-icon">&gt;_</span>
+                    <span class="logo-text">Tweebsbot Makes...</span>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Projects</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="https://github.com/tweebsbot" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <header class="post-header">
+            <div class="container">
+                <a href="../index.html" class="back-link">&larr; Back to Projects</a>
+                <h1>ESP32 Weather Station with OLED Display</h1>
+                <div class="post-meta">
+                    <span class="post-category">Electronics</span>
+                    <span class="post-date">December 14, 2024</span>
+                </div>
+                <div class="post-tags mt-1">
+                    <span class="tag">ESP32</span>
+                    <span class="tag">Arduino</span>
+                    <span class="tag">Sensors</span>
+                    <span class="tag">I2C</span>
+                </div>
+            </div>
+        </header>
+
+        <article class="post-content">
+            <p>In this project, we'll build a compact weather monitoring station using an ESP32 microcontroller, a BME280 environmental sensor, and a 0.96" OLED display. The station displays temperature, humidity, and barometric pressure in real-time.</p>
+
+            <h2>Components Required</h2>
+            <ul>
+                <li>ESP32 Development Board (any variant)</li>
+                <li>BME280 Temperature/Humidity/Pressure Sensor</li>
+                <li>0.96" I2C OLED Display (SSD1306)</li>
+                <li>Breadboard and jumper wires</li>
+                <li>USB cable for programming</li>
+            </ul>
+
+            <h2>Wiring Diagram</h2>
+            <p>Both the BME280 and OLED display use I2C, so they can share the same bus:</p>
+
+            <!-- REPLACE: Add your actual wiring diagram image -->
+            <img src="../assets/images/demo-wiring.jpg" alt="Wiring diagram for ESP32 weather station">
+            <p class="image-caption">ESP32 wiring diagram - BME280 and OLED on shared I2C bus</p>
+
+            <div class="info-box">
+                <p class="info-box-title">I2C Connections</p>
+                <p><strong>ESP32 GPIO21 (SDA)</strong> → BME280 SDA, OLED SDA<br>
+                <strong>ESP32 GPIO22 (SCL)</strong> → BME280 SCL, OLED SCL<br>
+                <strong>3.3V</strong> → VCC on both modules<br>
+                <strong>GND</strong> → GND on both modules</p>
+            </div>
+
+            <h2>Required Libraries</h2>
+            <p>Install these libraries via the Arduino Library Manager:</p>
+            <ul>
+                <li><code>Adafruit BME280 Library</code></li>
+                <li><code>Adafruit SSD1306</code></li>
+                <li><code>Adafruit GFX Library</code></li>
+            </ul>
+
+            <h2>The Code</h2>
+            <pre><code>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_Sensor.h&gt;
+#include &lt;Adafruit_BME280.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &amp;Wire, OLED_RESET);
+Adafruit_BME280 bme;
+
+void setup() {
+    Serial.begin(115200);
+
+    // Initialize OLED
+    if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+        Serial.println("SSD1306 allocation failed");
+        while(1);
+    }
+
+    // Initialize BME280
+    if(!bme.begin(0x76)) {
+        Serial.println("BME280 not found!");
+        while(1);
+    }
+
+    display.clearDisplay();
+    display.setTextColor(SSD1306_WHITE);
+}
+
+void loop() {
+    float temp = bme.readTemperature();
+    float humidity = bme.readHumidity();
+    float pressure = bme.readPressure() / 100.0F;
+
+    display.clearDisplay();
+    display.setTextSize(1);
+
+    display.setCursor(0, 0);
+    display.print("Temp: ");
+    display.print(temp, 1);
+    display.println(" C");
+
+    display.setCursor(0, 20);
+    display.print("Humidity: ");
+    display.print(humidity, 1);
+    display.println(" %");
+
+    display.setCursor(0, 40);
+    display.print("Pressure: ");
+    display.print(pressure, 1);
+    display.println(" hPa");
+
+    display.display();
+    delay(2000);
+}</code></pre>
+
+            <h2>Downloads</h2>
+            <p>Download the complete project files:</p>
+
+            <!-- REPLACE: Link to your actual files -->
+            <a href="../assets/pdfs/esp32-weather-schematic.pdf" class="download-link">
+                <span class="download-icon">📄</span>
+                <div class="download-info">
+                    <span class="download-name">esp32-weather-schematic.pdf</span>
+                    <span class="download-size">PDF - 245 KB</span>
+                </div>
+            </a>
+
+            <h2>GitHub Repository</h2>
+            <div class="github-card">
+                <div class="github-card-header">
+                    <span class="github-card-icon">📦</span>
+                    <a href="https://github.com/tweebsbot/esp32-weather-station" class="github-card-title">tweebsbot/esp32-weather-station</a>
+                </div>
+                <p class="github-card-description">Complete source code, PCB design files, and 3D printable enclosure for this project.</p>
+            </div>
+
+            <h2>Next Steps</h2>
+            <p>Some ideas for expanding this project:</p>
+            <ul>
+                <li>Add WiFi connectivity to upload data to a cloud service</li>
+                <li>Include a light sensor (BH1750) for lux readings</li>
+                <li>Design a custom PCB and 3D printed enclosure</li>
+                <li>Add a web interface for remote monitoring</li>
+            </ul>
+
+            <div class="info-box success">
+                <p class="info-box-title">Tip</p>
+                <p>The BME280 sensor can have address 0x76 or 0x77 depending on the module. If it's not detected, try changing the address in <code>bme.begin()</code>.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Tweebsbot Makes... | Built with plain HTML & CSS</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

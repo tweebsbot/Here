@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started with Custom PCB Design - Tweebsbot Makes...</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <span class="logo-icon">&gt;_</span>
+                    <span class="logo-text">Tweebsbot Makes...</span>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Projects</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="https://github.com/tweebsbot" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <header class="post-header">
+            <div class="container">
+                <a href="../index.html" class="back-link">&larr; Back to Projects</a>
+                <h1>Getting Started with Custom PCB Design</h1>
+                <div class="post-meta">
+                    <span class="post-category">Electronics</span>
+                    <span class="post-date">December 5, 2024</span>
+                </div>
+                <div class="post-tags mt-1">
+                    <span class="tag">PCB</span>
+                    <span class="tag">KiCad</span>
+                    <span class="tag">Tutorial</span>
+                </div>
+            </div>
+        </header>
+
+        <article class="post-content">
+            <p>Designing your own PCB might seem intimidating, but modern tools and affordable fabrication services have made it accessible to hobbyists. This guide covers the basics of going from idea to manufactured board using KiCad.</p>
+
+            <h2>Why Design Custom PCBs?</h2>
+            <ul>
+                <li><strong>Reliability</strong> - No loose breadboard wires</li>
+                <li><strong>Compact</strong> - Much smaller than prototype boards</li>
+                <li><strong>Professional</strong> - Clean, reproducible results</li>
+                <li><strong>Affordable</strong> - 5 boards for under $10 from Chinese fabs</li>
+            </ul>
+
+            <h2>The PCB Design Workflow</h2>
+            <img src="../assets/images/demo-pcb-workflow.jpg" alt="PCB design workflow diagram">
+            <p class="image-caption">The typical PCB design workflow from schematic to fabrication</p>
+
+            <h3>1. Schematic Capture</h3>
+            <p>Start by drawing your circuit schematic. This defines the electrical connections between components without worrying about physical layout.</p>
+
+            <h3>2. Component Selection</h3>
+            <p>Each schematic symbol needs a matching footprint (the physical pads on the PCB). KiCad has extensive libraries, and you can create custom footprints for unusual parts.</p>
+
+            <h3>3. Board Layout</h3>
+            <p>Place components on the board and route copper traces between them. This is where the art comes in - balancing size, signal integrity, and manufacturability.</p>
+
+            <h3>4. Design Rule Check (DRC)</h3>
+            <p>Verify your design meets manufacturing constraints: minimum trace width, clearances, via sizes, etc.</p>
+
+            <h3>5. Generate Gerber Files</h3>
+            <p>Export the industry-standard files that PCB manufacturers need to build your board.</p>
+
+            <h2>Getting Started with KiCad</h2>
+            <p>KiCad is free, open-source, and runs on Windows, Mac, and Linux. It's used by hobbyists and professionals alike.</p>
+
+            <div class="info-box">
+                <p class="info-box-title">Download KiCad</p>
+                <p>Get the latest version from <a href="https://www.kicad.org/download/" target="_blank">kicad.org/download</a></p>
+            </div>
+
+            <h3>Essential KiCad Shortcuts</h3>
+            <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.5rem;"><code>M</code></td>
+                    <td style="padding: 0.5rem;">Move component</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.5rem;"><code>R</code></td>
+                    <td style="padding: 0.5rem;">Rotate component</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.5rem;"><code>X</code></td>
+                    <td style="padding: 0.5rem;">Route track</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.5rem;"><code>V</code></td>
+                    <td style="padding: 0.5rem;">Add via</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.5rem;"><code>B</code></td>
+                    <td style="padding: 0.5rem;">Fill copper zones</td>
+                </tr>
+            </table>
+
+            <h2>PCB Fabrication Services</h2>
+            <p>Popular options for hobbyist PCB orders:</p>
+
+            <ul class="links-list">
+                <li>
+                    <a href="https://jlcpcb.com" target="_blank" rel="noopener">
+                        <span><strong>JLCPCB</strong> - Very affordable, fast shipping, SMT assembly available</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.pcbway.com" target="_blank" rel="noopener">
+                        <span><strong>PCBWay</strong> - Good quality, more finish options</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://oshpark.com" target="_blank" rel="noopener">
+                        <span><strong>OSH Park</strong> - US-based, signature purple boards</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+
+            <h2>Downloads</h2>
+            <p>Reference materials for PCB design:</p>
+
+            <a href="../assets/pdfs/kicad-cheatsheet.pdf" class="download-link">
+                <span class="download-icon">📄</span>
+                <div class="download-info">
+                    <span class="download-name">kicad-cheatsheet.pdf</span>
+                    <span class="download-size">PDF - 180 KB</span>
+                </div>
+            </a>
+
+            <a href="../assets/pdfs/pcb-design-rules.pdf" class="download-link">
+                <span class="download-icon">📄</span>
+                <div class="download-info">
+                    <span class="download-name">pcb-design-rules.pdf</span>
+                    <span class="download-size">PDF - 95 KB</span>
+                </div>
+            </a>
+
+            <h2>Tips for Beginners</h2>
+            <div class="info-box success">
+                <p class="info-box-title">Best Practices</p>
+                <ul style="margin-bottom: 0;">
+                    <li>Start with a simple project (LED blinker, breakout board)</li>
+                    <li>Use 0805 or larger SMD components - easier to solder</li>
+                    <li>Add test points for debugging</li>
+                    <li>Include mounting holes</li>
+                    <li>Leave room for hand soldering - don't pack too tight</li>
+                    <li>Always run DRC before ordering!</li>
+                </ul>
+            </div>
+
+            <h2>Example Project Files</h2>
+            <div class="github-card">
+                <div class="github-card-header">
+                    <span class="github-card-icon">📦</span>
+                    <a href="https://github.com/tweebsbot/kicad-starter-template" class="github-card-title">tweebsbot/kicad-starter-template</a>
+                </div>
+                <p class="github-card-description">A simple KiCad project template with proper design rules pre-configured for JLCPCB manufacturing.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Tweebsbot Makes... | Built with plain HTML & CSS</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

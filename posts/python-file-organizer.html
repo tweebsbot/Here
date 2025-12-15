@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python File Organizer Script - Tweebsbot Makes...</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <span class="logo-icon">&gt;_</span>
+                    <span class="logo-text">Tweebsbot Makes...</span>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Projects</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="https://github.com/tweebsbot" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <header class="post-header">
+            <div class="container">
+                <a href="../index.html" class="back-link">&larr; Back to Projects</a>
+                <h1>Python File Organizer Script</h1>
+                <div class="post-meta">
+                    <span class="post-category">Programming</span>
+                    <span class="post-date">December 10, 2024</span>
+                </div>
+                <div class="post-tags mt-1">
+                    <span class="tag">Python</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Scripts</span>
+                </div>
+            </div>
+        </header>
+
+        <article class="post-content">
+            <p>Tired of a messy Downloads folder? This simple Python script automatically organizes files by their extension into categorized subfolders. Run it manually or set it up as a scheduled task.</p>
+
+            <h2>How It Works</h2>
+            <p>The script scans a target directory and moves files into subfolders based on file type:</p>
+            <ul>
+                <li><strong>Images</strong> - .jpg, .png, .gif, .svg, .webp</li>
+                <li><strong>Documents</strong> - .pdf, .doc, .docx, .txt, .xlsx</li>
+                <li><strong>Videos</strong> - .mp4, .mkv, .avi, .mov</li>
+                <li><strong>Audio</strong> - .mp3, .wav, .flac, .aac</li>
+                <li><strong>Archives</strong> - .zip, .rar, .7z, .tar.gz</li>
+                <li><strong>Code</strong> - .py, .js, .html, .css, .json</li>
+            </ul>
+
+            <h2>The Script</h2>
+            <pre><code>#!/usr/bin/env python3
+"""
+File Organizer Script
+Automatically sorts files into folders by type.
+"""
+
+import os
+import shutil
+from pathlib import Path
+
+# Define file categories
+CATEGORIES = {
+    'Images': ['.jpg', '.jpeg', '.png', '.gif', '.svg', '.webp', '.bmp', '.ico'],
+    'Documents': ['.pdf', '.doc', '.docx', '.txt', '.xlsx', '.xls', '.pptx', '.odt'],
+    'Videos': ['.mp4', '.mkv', '.avi', '.mov', '.wmv', '.flv', '.webm'],
+    'Audio': ['.mp3', '.wav', '.flac', '.aac', '.ogg', '.wma', '.m4a'],
+    'Archives': ['.zip', '.rar', '.7z', '.tar', '.gz', '.bz2'],
+    'Code': ['.py', '.js', '.html', '.css', '.json', '.xml', '.yaml', '.yml'],
+    'Executables': ['.exe', '.msi', '.dmg', '.app', '.deb', '.rpm'],
+}
+
+def get_category(extension):
+    """Return the category for a given file extension."""
+    ext = extension.lower()
+    for category, extensions in CATEGORIES.items():
+        if ext in extensions:
+            return category
+    return 'Other'
+
+def organize_folder(target_path):
+    """Organize files in the target folder."""
+    target = Path(target_path)
+
+    if not target.exists():
+        print(f"Error: {target_path} does not exist")
+        return
+
+    files_moved = 0
+
+    for item in target.iterdir():
+        # Skip directories
+        if item.is_dir():
+            continue
+
+        # Get file category
+        category = get_category(item.suffix)
+        category_folder = target / category
+
+        # Create category folder if needed
+        category_folder.mkdir(exist_ok=True)
+
+        # Move file
+        destination = category_folder / item.name
+
+        # Handle duplicates
+        if destination.exists():
+            base = item.stem
+            ext = item.suffix
+            counter = 1
+            while destination.exists():
+                destination = category_folder / f"{base}_{counter}{ext}"
+                counter += 1
+
+        shutil.move(str(item), str(destination))
+        print(f"Moved: {item.name} -> {category}/")
+        files_moved += 1
+
+    print(f"\nDone! Moved {files_moved} files.")
+
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) > 1:
+        folder = sys.argv[1]
+    else:
+        folder = str(Path.home() / "Downloads")
+
+    print(f"Organizing: {folder}\n")
+    organize_folder(folder)</code></pre>
+
+            <h2>Usage</h2>
+            <p>Save the script as <code>organize.py</code> and run it:</p>
+
+            <pre><code># Organize Downloads folder (default)
+python organize.py
+
+# Organize a specific folder
+python organize.py /path/to/messy/folder</code></pre>
+
+            <div class="info-box warning">
+                <p class="info-box-title">Warning</p>
+                <p>Always test on a folder with copies first! The script moves files, so make sure you're targeting the right directory.</p>
+            </div>
+
+            <h2>Automating with Task Scheduler</h2>
+
+            <h3>Windows</h3>
+            <ol>
+                <li>Open Task Scheduler</li>
+                <li>Create a new Basic Task</li>
+                <li>Set trigger (daily, weekly, etc.)</li>
+                <li>Action: Start a program</li>
+                <li>Program: <code>python</code></li>
+                <li>Arguments: <code>C:\path\to\organize.py</code></li>
+            </ol>
+
+            <h3>Linux/Mac (cron)</h3>
+            <pre><code># Edit crontab
+crontab -e
+
+# Run daily at 6 PM
+0 18 * * * /usr/bin/python3 /home/user/scripts/organize.py</code></pre>
+
+            <h2>Customization</h2>
+            <p>Add your own categories by editing the <code>CATEGORIES</code> dictionary at the top of the script. For example, to add a category for 3D printing files:</p>
+
+            <pre><code>CATEGORIES = {
+    # ... existing categories ...
+    '3D_Printing': ['.stl', '.obj', '.gcode', '.3mf'],
+}</code></pre>
+
+            <h2>GitHub</h2>
+            <div class="github-card">
+                <div class="github-card-header">
+                    <span class="github-card-icon">📦</span>
+                    <a href="https://github.com/tweebsbot/file-organizer" class="github-card-title">tweebsbot/file-organizer</a>
+                </div>
+                <p class="github-card-description">Python script with additional features: undo functionality, dry-run mode, and configuration file support.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Tweebsbot Makes... | Built with plain HTML & CSS</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
